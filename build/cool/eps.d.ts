@@ -1076,6 +1076,140 @@ declare namespace Eps {
 		[key: string]: any;
 	}
 
+	interface TaskPlanEntity {
+		/**
+		 * ID
+		 */
+		id?: number;
+
+		/**
+		 * 模块分类
+		 */
+		moduleCategory?: string;
+
+		/**
+		 * 名称
+		 */
+		name?: string;
+
+		/**
+		 * 描述
+		 */
+		description?: string;
+
+		/**
+		 * 子分类
+		 */
+		subCategory?: string;
+
+		/**
+		 * 进度 0-100
+		 */
+		progress?: number;
+
+		/**
+		 * 计划开始日期
+		 */
+		plannedStartDate?: Date;
+
+		/**
+		 * 计划结束日期
+		 */
+		plannedEndDate?: Date;
+
+		/**
+		 * 实际开始日期
+		 */
+		actualStartDate?: Date;
+
+		/**
+		 * 实际结束日期
+		 */
+		actualEndDate?: Date;
+
+		/**
+		 * 计划时间（小时）
+		 */
+		plannedTime?: string;
+
+		/**
+		 * 实际时间（小时）
+		 */
+		actualTime?: string;
+
+		/**
+		 * 优先级
+		 */
+		priority?: string;
+
+		/**
+		 * 标签
+		 */
+		tags?: any;
+
+		/**
+		 * 状态
+		 */
+		status?: string;
+
+		/**
+		 * 创建时间
+		 */
+		createTime?: string;
+
+		/**
+		 * 更新时间
+		 */
+		updateTime?: string;
+
+		/**
+		 * 任意键值
+		 */
+		[key: string]: any;
+	}
+
+	interface TaskPlanSubEntity {
+		/**
+		 * ID
+		 */
+		id?: number;
+
+		/**
+		 * 任务计划ID
+		 */
+		planId?: number;
+
+		/**
+		 * 内容
+		 */
+		content?: string;
+
+		/**
+		 * 是否完成
+		 */
+		completed?: number;
+
+		/**
+		 * 排序
+		 */
+		order?: number;
+
+		/**
+		 * 创建时间
+		 */
+		createTime?: string;
+
+		/**
+		 * 更新时间
+		 */
+		updateTime?: string;
+
+		/**
+		 * 任意键值
+		 */
+		[key: string]: any;
+	}
+
 	interface UserAddressEntity {
 		/**
 		 * ID
@@ -1245,6 +1379,16 @@ declare namespace Eps {
 		list: BaseSysUserEntity[];
 	}
 
+	interface BusinessArticlePageResponse {
+		pagination: PagePagination;
+		list: BaseArticleEntity[];
+	}
+
+	interface BusinessCategoryPageResponse {
+		pagination: PagePagination;
+		list: BaseCategoryEntity[];
+	}
+
 	interface DemoGoodsPageResponse {
 		pagination: PagePagination;
 		list: DemoGoodsEntity[];
@@ -1285,6 +1429,16 @@ declare namespace Eps {
 		list: TaskInfoEntity[];
 	}
 
+	interface TaskPlanPageResponse {
+		pagination: PagePagination;
+		list: TaskPlanEntity[];
+	}
+
+	interface TaskPlan_subPageResponse {
+		pagination: PagePagination;
+		list: TaskPlanSubEntity[];
+	}
+
 	interface UserAddressPageResponse {
 		pagination: PagePagination;
 		list: UserAddressEntity[];
@@ -1293,16 +1447,6 @@ declare namespace Eps {
 	interface UserInfoPageResponse {
 		pagination: PagePagination;
 		list: UserInfoEntity[];
-	}
-
-	interface BusinessArticlePageResponse {
-		pagination: PagePagination;
-		list: BaseArticleEntity[];
-	}
-
-	interface BusinessCategoryPageResponse {
-		pagination: PagePagination;
-		list: BaseCategoryEntity[];
 	}
 
 	interface BaseCoding {
@@ -1462,6 +1606,11 @@ declare namespace Eps {
 		order(data?: any): Promise<any>;
 
 		/**
+		 * 测试接口
+		 */
+		test(data?: any): Promise<any>;
+
+		/**
 		 * 列表查询
 		 */
 		list(data?: any): Promise<BaseSysDepartmentEntity[]>;
@@ -1474,7 +1623,14 @@ declare namespace Eps {
 		/**
 		 * 权限标识
 		 */
-		permission: { delete: string; update: string; order: string; list: string; add: string };
+		permission: {
+			delete: string;
+			update: string;
+			order: string;
+			test: string;
+			list: string;
+			add: string;
+		};
 
 		/**
 		 * 权限状态
@@ -1483,6 +1639,7 @@ declare namespace Eps {
 			delete: boolean;
 			update: boolean;
 			order: boolean;
+			test: boolean;
 			list: boolean;
 			add: boolean;
 		};
@@ -1782,6 +1939,122 @@ declare namespace Eps {
 			delete: boolean;
 			update: boolean;
 			move: boolean;
+			info: boolean;
+			list: boolean;
+			page: boolean;
+			add: boolean;
+		};
+
+		request: Request;
+	}
+
+	interface BusinessArticle {
+		/**
+		 * 删除
+		 */
+		delete(data?: any): Promise<any>;
+
+		/**
+		 * 修改
+		 */
+		update(data?: any): Promise<any>;
+
+		/**
+		 * 单个信息
+		 */
+		info(data?: any): Promise<BaseArticleEntity>;
+
+		/**
+		 * 列表查询
+		 */
+		list(data?: any): Promise<BaseArticleEntity[]>;
+
+		/**
+		 * 分页查询
+		 */
+		page(data?: any): Promise<BusinessArticlePageResponse>;
+
+		/**
+		 * 新增
+		 */
+		add(data?: any): Promise<any>;
+
+		/**
+		 * 权限标识
+		 */
+		permission: {
+			delete: string;
+			update: string;
+			info: string;
+			list: string;
+			page: string;
+			add: string;
+		};
+
+		/**
+		 * 权限状态
+		 */
+		_permission: {
+			delete: boolean;
+			update: boolean;
+			info: boolean;
+			list: boolean;
+			page: boolean;
+			add: boolean;
+		};
+
+		request: Request;
+	}
+
+	interface BusinessCategory {
+		/**
+		 * 删除
+		 */
+		delete(data?: any): Promise<any>;
+
+		/**
+		 * 修改
+		 */
+		update(data?: any): Promise<any>;
+
+		/**
+		 * 单个信息
+		 */
+		info(data?: any): Promise<BaseCategoryEntity>;
+
+		/**
+		 * 列表查询
+		 */
+		list(data?: any): Promise<BaseCategoryEntity[]>;
+
+		/**
+		 * 分页查询
+		 */
+		page(data?: any): Promise<BusinessCategoryPageResponse>;
+
+		/**
+		 * 新增
+		 */
+		add(data?: any): Promise<any>;
+
+		/**
+		 * 权限标识
+		 */
+		permission: {
+			delete: string;
+			update: string;
+			info: string;
+			list: string;
+			page: string;
+			add: string;
+		};
+
+		/**
+		 * 权限状态
+		 */
+		_permission: {
+			delete: boolean;
+			update: boolean;
 			info: boolean;
 			list: boolean;
 			page: boolean;
@@ -2297,6 +2570,150 @@ declare namespace Eps {
 		request: Request;
 	}
 
+	interface TaskPlan {
+		/**
+		 * 获取任务详情（包含子任务）
+		 */
+		infoWithSub(data?: any): Promise<any>;
+
+		/**
+		 * 保存任务（包含子任务）
+		 */
+		saveWithSub(data?: any): Promise<any>;
+
+		/**
+		 * 删除
+		 */
+		delete(data?: any): Promise<any>;
+
+		/**
+		 * 修改
+		 */
+		update(data?: any): Promise<any>;
+
+		/**
+		 * 单个信息
+		 */
+		info(data?: any): Promise<TaskPlanEntity>;
+
+		/**
+		 * 列表查询
+		 */
+		list(data?: any): Promise<TaskPlanEntity[]>;
+
+		/**
+		 * 分页查询
+		 */
+		page(data?: any): Promise<TaskPlanPageResponse>;
+
+		/**
+		 * 新增
+		 */
+		add(data?: any): Promise<any>;
+
+		/**
+		 * 权限标识
+		 */
+		permission: {
+			infoWithSub: string;
+			saveWithSub: string;
+			delete: string;
+			update: string;
+			info: string;
+			list: string;
+			page: string;
+			add: string;
+		};
+
+		/**
+		 * 权限状态
+		 */
+		_permission: {
+			infoWithSub: boolean;
+			saveWithSub: boolean;
+			delete: boolean;
+			update: boolean;
+			info: boolean;
+			list: boolean;
+			page: boolean;
+			add: boolean;
+		};
+
+		request: Request;
+	}
+
+	interface TaskPlan_sub {
+		/**
+		 * 切换完成状态
+		 */
+		toggleComplete(data?: any): Promise<any>;
+
+		/**
+		 * 更新排序
+		 */
+		updateOrder(data?: any): Promise<any>;
+
+		/**
+		 * 删除
+		 */
+		delete(data?: any): Promise<any>;
+
+		/**
+		 * 修改
+		 */
+		update(data?: any): Promise<any>;
+
+		/**
+		 * 单个信息
+		 */
+		info(data?: any): Promise<TaskPlanSubEntity>;
+
+		/**
+		 * 列表查询
+		 */
+		list(data?: any): Promise<TaskPlanSubEntity[]>;
+
+		/**
+		 * 分页查询
+		 */
+		page(data?: any): Promise<TaskPlan_subPageResponse>;
+
+		/**
+		 * 新增
+		 */
+		add(data?: any): Promise<any>;
+
+		/**
+		 * 权限标识
+		 */
+		permission: {
+			toggleComplete: string;
+			updateOrder: string;
+			delete: string;
+			update: string;
+			info: string;
+			list: string;
+			page: string;
+			add: string;
+		};
+
+		/**
+		 * 权限状态
+		 */
+		_permission: {
+			toggleComplete: boolean;
+			updateOrder: boolean;
+			delete: boolean;
+			update: boolean;
+			info: boolean;
+			list: boolean;
+			page: boolean;
+			add: boolean;
+		};
+
+		request: Request;
+	}
+
 	interface UserAddress {
 		/**
 		 * 删除
@@ -2413,122 +2830,6 @@ declare namespace Eps {
 		request: Request;
 	}
 
-	interface BusinessArticle {
-		/**
-		 * 删除
-		 */
-		delete(data?: any): Promise<any>;
-
-		/**
-		 * 修改
-		 */
-		update(data?: any): Promise<any>;
-
-		/**
-		 * 单个信息
-		 */
-		info(data?: any): Promise<BaseArticleEntity>;
-
-		/**
-		 * 列表查询
-		 */
-		list(data?: any): Promise<BaseArticleEntity[]>;
-
-		/**
-		 * 分页查询
-		 */
-		page(data?: any): Promise<BusinessArticlePageResponse>;
-
-		/**
-		 * 新增
-		 */
-		add(data?: any): Promise<any>;
-
-		/**
-		 * 权限标识
-		 */
-		permission: {
-			delete: string;
-			update: string;
-			info: string;
-			list: string;
-			page: string;
-			add: string;
-		};
-
-		/**
-		 * 权限状态
-		 */
-		_permission: {
-			delete: boolean;
-			update: boolean;
-			info: boolean;
-			list: boolean;
-			page: boolean;
-			add: boolean;
-		};
-
-		request: Request;
-	}
-
-	interface BusinessCategory {
-		/**
-		 * 删除
-		 */
-		delete(data?: any): Promise<any>;
-
-		/**
-		 * 修改
-		 */
-		update(data?: any): Promise<any>;
-
-		/**
-		 * 单个信息
-		 */
-		info(data?: any): Promise<BaseCategoryEntity>;
-
-		/**
-		 * 列表查询
-		 */
-		list(data?: any): Promise<BaseCategoryEntity[]>;
-
-		/**
-		 * 分页查询
-		 */
-		page(data?: any): Promise<BusinessCategoryPageResponse>;
-
-		/**
-		 * 新增
-		 */
-		add(data?: any): Promise<any>;
-
-		/**
-		 * 权限标识
-		 */
-		permission: {
-			delete: string;
-			update: string;
-			info: string;
-			list: string;
-			page: string;
-			add: string;
-		};
-
-		/**
-		 * 权限状态
-		 */
-		_permission: {
-			delete: boolean;
-			update: boolean;
-			info: boolean;
-			list: boolean;
-			page: boolean;
-			add: boolean;
-		};
-
-		request: Request;
-	}
-
 	interface RequestOptions {
 		url: string;
 		method?: "OPTIONS" | "GET" | "HEAD" | "POST" | "PUT" | "DELETE" | "TRACE" | "CONNECT";
@@ -2540,8 +2841,6 @@ declare namespace Eps {
 	}
 
 	type Request = (options: RequestOptions) => Promise<any>;
-
-	type DictKey = "brand" | "occupation";
 
 	type Service = {
 		request: Request;
@@ -2559,13 +2858,13 @@ declare namespace Eps {
 				user: BaseSysUser;
 			};
 		};
+		business: { article: BusinessArticle; category: BusinessCategory };
 		demo: { goods: DemoGoods; tenant: DemoTenant };
 		dict: { info: DictInfo; type: DictType };
 		plugin: { info: PluginInfo };
 		recycle: { data: RecycleData };
 		space: { info: SpaceInfo; type: SpaceType };
-		task: { info: TaskInfo };
+		task: { info: TaskInfo; plan: TaskPlan; plan_sub: TaskPlan_sub };
 		user: { address: UserAddress; info: UserInfo };
-		business: { article: BusinessArticle; category: BusinessCategory };
 	};
 }
